@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>ALLARME SICUREZZA</title>
+
+<style>
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 60px;
+}
+
+#alertBox {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    border: 5px solid red;
+    background-color: #0a0a0a;
+    box-shadow: 0 0 25px red;
+    display: none;
+}
+
+.triangle {
+    font-size: 70px;
+    color: yellow;
+}
+
+.text {
+    font-size: 20px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+#countdown {
+    font-size: 26px;
+    color: red;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+button {
+    margin: 15px;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+
+<script>
+
+let tempo = 20;
+
+function avviaCountdown() {
+    let timer = setInterval(function() {
+        document.getElementById("countdown").innerHTML =
+            "Tempo rimanente: " + tempo + " secondi";
+
+        tempo--;
+
+        if (tempo < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML =
+            "TEMPO SCADUTO!";
+        }
+    }, 1000);
+}
+
+function showAlert() {
+    document.getElementById("alertBox").style.display = "block";
+}
+
+function blink() {
+    let box = document.getElementById("alertBox");
+
+    setInterval(function() {
+        if (box.style.visibility === "hidden") {
+            box.style.visibility = "visible";
+        } else {
+            box.style.visibility = "hidden";
+        }
+    }, 200);
+}
+
+function risposta() {
+    alert("Scherzo Ninni, buon viaggio :)");
+}
+
+window.onload = function() {
+    showAlert();
+    blink();
+    avviaCountdown();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="alertBox">
+    <div class="triangle">⚠️</div>
+
+    <div class="text">
+        <b>ILARIA, IL TUO TELEFONO È STATO HACKERATO!</b><br><br>
+
+        Accesso remoto rilevato.<br>
+        Download dei dati personali in corso...<br><br>
+
+        SE NON ACCETTI UN INVITO DI ANTONIO<br>
+        TUTTI I TUOI DATI VERRANNO CANCELLATI!
+    </div>
+
+    <div id="countdown"></div>
+
+    <button onclick="risposta()">ACCETTO INVITO</button>
+    <button onclick="risposta()">NON ACCETTO</button>
+
+</div>
+
+</body>
+</html>
